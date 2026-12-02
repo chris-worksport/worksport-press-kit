@@ -19,6 +19,9 @@ const BUNDLES = [
   { file: 'downloads/Worksport-Product-Images.zip', name: 'Product Photography (Full Resolution)', thumb: 'images/thumbs/solis-cor-jeep-canyon.jpg',
     desc: 'NEXUS, HD3, AL4, SOLIS and COR lifestyle and studio imagery, up to 5,000 px wide.',
     items: () => IMAGES.filter(i => i[2] !== 'factory' && !i[0].startsWith('web-')).map(imageItem) },
+  { file: 'downloads/Worksport-Slate-Images.zip', name: 'Slate Truck Images', thumb: 'images/thumbs/slate-solis-cor-campsite.jpg',
+    desc: 'NEXUS, SOLIS and COR on the Slate Truck: lifestyle photography and renders from the December 2026 Slate Auto supplier announcement.',
+    items: () => IMAGES.filter(i => i[2] === 'slate').map(imageItem) },
   { file: 'downloads/Worksport-Manufacturing-Images.zip', name: 'Worksport Campus & Manufacturing', thumb: 'images/thumbs/factory-assembly-line.jpg',
     desc: 'The 152,000 sq. ft. Worksport Campus in West Seneca, New York: production floor, assembly and campus exterior.',
     items: () => IMAGES.filter(i => i[2] === 'factory').map(imageItem) },
@@ -97,6 +100,15 @@ const PRODUCT_LOGOS = [
 /* ---------- Image gallery (file = name in images/originals; thumb/web share the name as .jpg)
    Optional 4th value 'fit' shows the whole image in the tile; optional 5th value is the tile background colour behind a fitted image. ---------- */
 const IMAGES = [
+  // Slate Auto (released Dec 3, 2026): Worksport selected as an official supplier for the Slate Truck
+  ['slate-solis-sunset-trail.png', 'SOLIS solar cover on a Slate Truck', 'slate'],
+  ['slate-solis-cor-campsite.png', 'SOLIS and COR on a Slate Truck at a campsite', 'slate'],
+  ['slate-solis-outdoors.png', 'SOLIS on a Slate Truck', 'slate'],
+  ['slate-solis-workshop.png', 'SOLIS on a Slate Truck, workshop', 'slate'],
+  ['slate-nexus-flipped-up.png', 'NEXUS flipped up on a Slate Truck', 'slate', 'fit', '#e9e9e9'],
+  ['slate-solis-render-rear.jpg', 'SOLIS on a Slate Truck, rear view render', 'slate'],
+  ['slate-solis-render-overhead.jpg', 'SOLIS on a Slate Truck, overhead render', 'slate'],
+  ['slate-cor-jobsite.png', 'COR portable power on a job site', 'slate'],
   ['nexus-lifestyle-red-f150.jpg', 'NEXUS on a Ford F-150', 'nexus'],
   ['solis-cor-jeep-canyon.jpg', 'SOLIS and COR, canyon', 'solis'],
   ['hd3-silver-truck-mountains.jpg', 'HD3 in the mountains', 'hd3'],
@@ -405,9 +417,9 @@ const TIMELINE = [
   ['2026', 'ZeroFrost™ patented', 'U.S. Patent No. 12,624,872 B2 is granted for the AetherLux heat pump system with ZeroFrost technology.', 'terravis'],
   ['Jun 2026', 'Strongest month ever', 'June 2026 is the strongest month in company history, with gross profit up 132% from April to June; Worksport regains Nasdaq’s $1 bid price requirement.', 'company'],
   ['Sep 2026', 'COR on Amazon', 'The COR energy system launches on Amazon; August orders of $2.92 million put the annualised order run rate at $35 million.', 'product'],
-  /* HOLD until Dec 3, 2026 (embargo): ['Oct 2026', 'Slate Auto', 'Named a supplier on the Slate Auto Marketplace; SOLIS and COR shown on a Slate Truck at the Slate Collective Summit.', 'product'], */
   ['Nov 2026', 'Record quarter', 'Record Q3 net sales of $7.23 million, up 44% year over year, with net loss narrowing 28%; a term sheet is signed to acquire a U.S.-made truck bed accessory business and its IP.', 'company'],
   ['Nov 2026', 'Largest distribution deal to date', 'Supplier agreement with The AAM Group puts NEXUS and HD3 in front of about 11,500 jobber locations and 60+ distribution centers across North America.', 'company'],
+  ['Dec 2026', 'Slate Auto', 'Selected as an official supplier for Slate Auto: NEXUS, SOLIS, COR and the SOLIS + COR driving package join the Slate Marketplace for the $24,950 electric Slate Truck, after SOLIS and COR were shown together on a Slate Truck at the October Slate Collective Summit.', 'product'],
 ];
 const TL_LABEL = { company: 'Enterprise', capital: 'Capital', product: 'Products', terravis: 'Terravis Energy' };
 

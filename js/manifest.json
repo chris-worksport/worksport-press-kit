@@ -1,8 +1,4 @@
 {
- "video/AetherLux-Commercial-720p.mp4": {
-  "bytes": 64037810,
-  "size": "61.1 MB"
- },
  "video/aetherlux-pro-in-action.mp4": {
   "bytes": 766598,
   "size": "749 KB"
@@ -19,10 +15,6 @@
   "bytes": 119716,
   "size": "117 KB"
  },
- "video/box-al4-drip-to-dry.mp4": {
-  "bytes": 45488494,
-  "size": "43.4 MB"
- },
  "video/box-al4-going-places-30s.jpg": {
   "bytes": 83268,
   "size": "81 KB"
@@ -35,25 +27,13 @@
   "bytes": 72309,
   "size": "71 KB"
  },
- "video/box-behind-the-brand-ep1.mp4": {
-  "bytes": 57175512,
-  "size": "54.5 MB"
- },
  "video/box-behind-the-brand-ep2.jpg": {
   "bytes": 101432,
   "size": "99 KB"
  },
- "video/box-behind-the-brand-ep2.mp4": {
-  "bytes": 67043776,
-  "size": "63.9 MB"
- },
  "video/box-behind-the-brand-ep3.jpg": {
   "bytes": 66273,
   "size": "65 KB"
- },
- "video/box-behind-the-brand-ep3.mp4": {
-  "bytes": 67493023,
-  "size": "64.4 MB"
  },
  "video/box-cor-stop-motion.jpg": {
   "bytes": 89501,
@@ -66,10 +46,6 @@
  "video/box-cor-with-jonny.jpg": {
   "bytes": 116198,
   "size": "113 KB"
- },
- "video/box-cor-with-jonny.mp4": {
-  "bytes": 83865808,
-  "size": "80.0 MB"
  },
  "video/box-factory-edit.jpg": {
   "bytes": 94542,
@@ -99,10 +75,6 @@
   "bytes": 136871,
   "size": "134 KB"
  },
- "video/box-hd3-features.mp4": {
-  "bytes": 50233061,
-  "size": "47.9 MB"
- },
  "video/box-nexus-active-lock-highlight.jpg": {
   "bytes": 55429,
   "size": "54 KB"
@@ -115,17 +87,9 @@
   "bytes": 113786,
   "size": "111 KB"
  },
- "video/box-nexus-with-jonny.mp4": {
-  "bytes": 85979472,
-  "size": "82.0 MB"
- },
  "video/box-sc4-features.jpg": {
   "bytes": 56385,
   "size": "55 KB"
- },
- "video/box-sc4-features.mp4": {
-  "bytes": 41304921,
-  "size": "39.4 MB"
  },
  "video/box-sema-2025.jpg": {
   "bytes": 57055,
@@ -730,6 +694,38 @@
  "images/thumbs/nexus-tailgate-work.jpg": {
   "bytes": 81351,
   "size": "79 KB"
+ },
+ "images/thumbs/slate-cor-jobsite.jpg": {
+  "bytes": 109567,
+  "size": "107 KB"
+ },
+ "images/thumbs/slate-nexus-flipped-up.jpg": {
+  "bytes": 71180,
+  "size": "70 KB"
+ },
+ "images/thumbs/slate-solis-cor-campsite.jpg": {
+  "bytes": 132461,
+  "size": "129 KB"
+ },
+ "images/thumbs/slate-solis-outdoors.jpg": {
+  "bytes": 84568,
+  "size": "83 KB"
+ },
+ "images/thumbs/slate-solis-render-overhead.jpg": {
+  "bytes": 51733,
+  "size": "51 KB"
+ },
+ "images/thumbs/slate-solis-render-rear.jpg": {
+  "bytes": 55895,
+  "size": "55 KB"
+ },
+ "images/thumbs/slate-solis-sunset-trail.jpg": {
+  "bytes": 99902,
+  "size": "98 KB"
+ },
+ "images/thumbs/slate-solis-workshop.jpg": {
+  "bytes": 93805,
+  "size": "92 KB"
  },
  "images/thumbs/soft-sc3-01.jpg": {
   "bytes": 88188,
@@ -1395,6 +1391,38 @@
   "bytes": 374207,
   "size": "365 KB"
  },
+ "images/web/slate-cor-jobsite.jpg": {
+  "bytes": 455920,
+  "size": "445 KB"
+ },
+ "images/web/slate-nexus-flipped-up.jpg": {
+  "bytes": 329015,
+  "size": "321 KB"
+ },
+ "images/web/slate-solis-cor-campsite.jpg": {
+  "bytes": 586903,
+  "size": "573 KB"
+ },
+ "images/web/slate-solis-outdoors.jpg": {
+  "bytes": 385413,
+  "size": "376 KB"
+ },
+ "images/web/slate-solis-render-overhead.jpg": {
+  "bytes": 452951,
+  "size": "442 KB"
+ },
+ "images/web/slate-solis-render-rear.jpg": {
+  "bytes": 229663,
+  "size": "224 KB"
+ },
+ "images/web/slate-solis-sunset-trail.jpg": {
+  "bytes": 423760,
+  "size": "414 KB"
+ },
+ "images/web/slate-solis-workshop.jpg": {
+  "bytes": 449833,
+  "size": "439 KB"
+ },
  "images/web/soft-sc3-01.jpg": {
   "bytes": 407372,
   "size": "398 KB"
@@ -2049,6 +2077,38 @@
  },
  "images/originals/nexus-tailgate-work.jpg": {
   "bytes": 2648665,
+  "size": "2.5 MB"
+ },
+ "images/originals/slate-cor-jobsite.png": {
+  "bytes": 2498536,
+  "size": "2.4 MB"
+ },
+ "images/originals/slate-nexus-flipped-up.png": {
+  "bytes": 1799653,
+  "size": "1.7 MB"
+ },
+ "images/originals/slate-solis-cor-campsite.png": {
+  "bytes": 3079539,
+  "size": "2.9 MB"
+ },
+ "images/originals/slate-solis-outdoors.png": {
+  "bytes": 2374306,
+  "size": "2.3 MB"
+ },
+ "images/originals/slate-solis-render-overhead.jpg": {
+  "bytes": 881483,
+  "size": "861 KB"
+ },
+ "images/originals/slate-solis-render-rear.jpg": {
+  "bytes": 365456,
+  "size": "357 KB"
+ },
+ "images/originals/slate-solis-sunset-trail.png": {
+  "bytes": 3064120,
+  "size": "2.9 MB"
+ },
+ "images/originals/slate-solis-workshop.png": {
+  "bytes": 2602183,
   "size": "2.5 MB"
  },
  "images/originals/soft-sc3-01.png": {
@@ -3347,17 +3407,9 @@
   "bytes": 488502,
   "size": "477 KB"
  },
- "downloads/Terravis-AetherLux-Renders.zip": {
-  "bytes": 74842962,
-  "size": "71.4 MB"
- },
  "downloads/Terravis-Brand-Guide.zip": {
   "bytes": 396425,
   "size": "387 KB"
- },
- "downloads/Terravis-Energy-Press-Kit.zip": {
-  "bytes": 91862670,
-  "size": "87.6 MB"
  },
  "downloads/Terravis-Logos.zip": {
   "bytes": 297533,
@@ -3375,10 +3427,6 @@
   "bytes": 5876716,
   "size": "5.6 MB"
  },
- "downloads/Worksport-Manufacturing-Images.zip": {
-  "bytes": 39126896,
-  "size": "37.3 MB"
- },
  "downloads/Worksport-Press-Kit-All.zip": {
   "bytes": 408562898,
   "size": "389.6 MB"
@@ -3391,24 +3439,8 @@
   "bytes": 341589443,
   "size": "325.8 MB"
  },
- "downloads/Worksport-Studio-Infographics.zip": {
-  "bytes": 66819771,
-  "size": "63.7 MB"
- },
- "downloads/Worksport-Web-Ready-Images.zip": {
-  "bytes": 51261481,
-  "size": "48.9 MB"
- },
- "downloads/Worksport-Website-Clips.zip": {
-  "bytes": 73254687,
-  "size": "69.9 MB"
- },
- "downloads/Worksport-Website-Covers.zip": {
-  "bytes": 77369441,
-  "size": "73.8 MB"
- },
- "downloads/Worksport-Website-Energy.zip": {
-  "bytes": 60574105,
-  "size": "57.8 MB"
+ "downloads/Worksport-Slate-Images.zip": {
+  "bytes": 16176764,
+  "size": "15.4 MB"
  }
 }
