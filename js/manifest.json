@@ -695,37 +695,29 @@
   "bytes": 81351,
   "size": "79 KB"
  },
- "images/thumbs/slate-cor-jobsite.jpg": {
-  "bytes": 109567,
-  "size": "107 KB"
- },
  "images/thumbs/slate-nexus-flipped-up.jpg": {
-  "bytes": 71180,
-  "size": "70 KB"
+  "bytes": 70156,
+  "size": "69 KB"
  },
  "images/thumbs/slate-solis-cor-campsite.jpg": {
-  "bytes": 132461,
-  "size": "129 KB"
+  "bytes": 117825,
+  "size": "115 KB"
  },
  "images/thumbs/slate-solis-outdoors.jpg": {
-  "bytes": 84568,
-  "size": "83 KB"
+  "bytes": 84155,
+  "size": "82 KB"
  },
- "images/thumbs/slate-solis-render-overhead.jpg": {
-  "bytes": 51733,
-  "size": "51 KB"
- },
- "images/thumbs/slate-solis-render-rear.jpg": {
-  "bytes": 55895,
-  "size": "55 KB"
+ "images/thumbs/slate-solis-studio.jpg": {
+  "bytes": 63837,
+  "size": "62 KB"
  },
  "images/thumbs/slate-solis-sunset-trail.jpg": {
-  "bytes": 99902,
-  "size": "98 KB"
+  "bytes": 98575,
+  "size": "96 KB"
  },
  "images/thumbs/slate-solis-workshop.jpg": {
-  "bytes": 93805,
-  "size": "92 KB"
+  "bytes": 93553,
+  "size": "91 KB"
  },
  "images/thumbs/soft-sc3-01.jpg": {
   "bytes": 88188,
@@ -1391,37 +1383,29 @@
   "bytes": 374207,
   "size": "365 KB"
  },
- "images/web/slate-cor-jobsite.jpg": {
-  "bytes": 455920,
-  "size": "445 KB"
- },
  "images/web/slate-nexus-flipped-up.jpg": {
-  "bytes": 329015,
-  "size": "321 KB"
+  "bytes": 292295,
+  "size": "285 KB"
  },
  "images/web/slate-solis-cor-campsite.jpg": {
-  "bytes": 586903,
-  "size": "573 KB"
+  "bytes": 488628,
+  "size": "477 KB"
  },
  "images/web/slate-solis-outdoors.jpg": {
-  "bytes": 385413,
-  "size": "376 KB"
+  "bytes": 376445,
+  "size": "368 KB"
  },
- "images/web/slate-solis-render-overhead.jpg": {
-  "bytes": 452951,
-  "size": "442 KB"
- },
- "images/web/slate-solis-render-rear.jpg": {
-  "bytes": 229663,
-  "size": "224 KB"
+ "images/web/slate-solis-studio.jpg": {
+  "bytes": 305447,
+  "size": "298 KB"
  },
  "images/web/slate-solis-sunset-trail.jpg": {
-  "bytes": 423760,
-  "size": "414 KB"
+  "bytes": 408524,
+  "size": "399 KB"
  },
  "images/web/slate-solis-workshop.jpg": {
-  "bytes": 449833,
-  "size": "439 KB"
+  "bytes": 437445,
+  "size": "427 KB"
  },
  "images/web/soft-sc3-01.jpg": {
   "bytes": 407372,
@@ -2079,37 +2063,29 @@
   "bytes": 2648665,
   "size": "2.5 MB"
  },
- "images/originals/slate-cor-jobsite.png": {
-  "bytes": 2498536,
-  "size": "2.4 MB"
- },
  "images/originals/slate-nexus-flipped-up.png": {
-  "bytes": 1799653,
-  "size": "1.7 MB"
+  "bytes": 671808,
+  "size": "656 KB"
  },
  "images/originals/slate-solis-cor-campsite.png": {
-  "bytes": 3079539,
-  "size": "2.9 MB"
- },
- "images/originals/slate-solis-outdoors.png": {
-  "bytes": 2374306,
+  "bytes": 2432078,
   "size": "2.3 MB"
  },
- "images/originals/slate-solis-render-overhead.jpg": {
-  "bytes": 881483,
-  "size": "861 KB"
+ "images/originals/slate-solis-outdoors.png": {
+  "bytes": 1835815,
+  "size": "1.8 MB"
  },
- "images/originals/slate-solis-render-rear.jpg": {
-  "bytes": 365456,
-  "size": "357 KB"
+ "images/originals/slate-solis-studio.png": {
+  "bytes": 1259484,
+  "size": "1.2 MB"
  },
  "images/originals/slate-solis-sunset-trail.png": {
-  "bytes": 3064120,
-  "size": "2.9 MB"
+  "bytes": 2632978,
+  "size": "2.5 MB"
  },
  "images/originals/slate-solis-workshop.png": {
-  "bytes": 2602183,
-  "size": "2.5 MB"
+  "bytes": 2097192,
+  "size": "2.0 MB"
  },
  "images/originals/soft-sc3-01.png": {
   "bytes": 544062,
@@ -3440,7 +3416,7 @@
   "size": "325.8 MB"
  },
  "downloads/Worksport-Slate-Images.zip": {
-  "bytes": 16176764,
-  "size": "15.4 MB"
+  "bytes": 10927101,
+  "size": "10.4 MB"
  }
 }
