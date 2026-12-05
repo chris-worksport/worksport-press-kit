@@ -1,16 +1,16 @@
 /* Terravis Energy media room — data. Rendering comes from js/press.js (loaded first). */
 
 const TVE_BUNDLES = [
-  { file: 'downloads/Terravis-Energy-Press-Kit.zip', name: 'Terravis Energy Press Kit — Everything', thumb: 'terravis/thumbs/aetherlux-outdoor-front-right.jpg',
+  { file: 'downloads/Terravis-Energy-Press-Kit.zip', name: 'Terravis Energy Press Kit — Everything', thumb: 'terravis/thumbs/aetherlux3-front-right.jpg',
     desc: 'Terravis and AetherLux logos, full-resolution AetherLux renders and the Terravis brand guide.', all: true,
     items: () => [...TVE_IMAGES.map(i => imageItem(i)), ...logoItems(TVE_LOGOS, null), pdfItem('AetherLux Launch Brochure 2026', 'docs/AetherLux-Launch-Brochure-2026.pdf'), pdfItem('Terravis Energy Brand Guide 2026', 'docs/Terravis-Energy-Brand-Guide-2026.pdf')] },
   { file: 'downloads/Terravis-Logos.zip', name: 'Terravis & AetherLux Logos', thumb: 'logos/terravis/TVE-logo-white.svg', pad: true, dark: true,
     desc: 'Terravis Energy wordmark (SVG, PNG), the white mono mark for small sizes, and the AetherLux logo and badge.',
     items: () => logoItems(TVE_LOGOS, null) },
-  { file: 'downloads/Terravis-AetherLux-Renders.zip', name: 'AetherLux Renders (Full Resolution)', thumb: 'terravis/thumbs/aetherlux-winter-exterior.jpg',
-    desc: 'The November 2026 outdoor-unit exterior renders (six views), indoor units, the modern winter home scenes and production photographs.',
+  { file: 'downloads/Terravis-AetherLux-Renders.zip', name: 'AetherLux Renders (Full Resolution)', thumb: 'terravis/thumbs/aetherlux3-home-winter-evening.jpg',
+    desc: 'The December 2026 AetherLux 3.0 render package (nine studio views, six detail views, seven home scenes), indoor units and production photographs.',
     items: () => TVE_IMAGES.map(i => imageItem(i)) },
-  { file: 'docs/AetherLux-Launch-Brochure-2026.pdf', name: 'AetherLux Launch Brochure (PDF)', thumb: 'terravis/thumbs/aetherlux-outdoor-front.jpg',
+  { file: 'docs/AetherLux-Launch-Brochure-2026.pdf', name: 'AetherLux Launch Brochure (PDF)', thumb: 'terravis/thumbs/aetherlux3-front.jpg',
     desc: 'The AetherLux™ launch brochure (v5.6, November 2026): product story, ZeroFrost™ technology, specifications and lab results.',
     items: () => [pdfItem('AetherLux Launch Brochure 2026', 'docs/AetherLux-Launch-Brochure-2026.pdf')] },
   { file: 'downloads/Terravis-Brand-Guide.zip', name: 'Terravis Brand Guide (PDF)', thumb: 'logos/terravis/20261119-AetherLux-AppLogo-PNG.png', pad: true, dark: true,
@@ -26,21 +26,33 @@ const TVE_LOGOS = [
   { name: 'AetherLux — badge', bg: '', emblem: true, src: 'logos/terravis/AetherLux-Badge.svg', files: { SVG: 'logos/terravis/AetherLux-Badge.svg' } },
 ];
 
-/* Newest first: the November 2026 outdoor-unit render package from the TVE Library (Image Assets/AetherLux_Outdoor_Colour_Package),
-   the indoor units, and the modern winter home scenes from AetherLux_True3D_Winter.zip (replaces the older traditional-house concept). 4th value 'fit' shows the whole render in the tile instead of cropping it. */
+/* Newest first: the AetherLux 3.0 render package (December 2026, Box › Marketing › 3. Media Repository › 4. 3D Renders › Product Specific › Terravis › 2. AetherLux 3.0 › 2. Renders):
+   nine studio views, six detail views and seven in-situ home scenes, followed by production photographs and the indoor units.
+   The November 2026 outdoor views and the winter home concept scenes were retired from the gallery on 2026-12-05 (files kept for the hero and brand guide).
+   4th value 'fit' shows the whole render in the tile instead of cropping it. */
 const TVE_IMAGES = [
-  ['aetherlux-outdoor-front-right.png', 'AetherLux outdoor unit, front right', 'render', 'fit', '#b9c1c9'],
-  ['aetherlux-outdoor-front.png', 'AetherLux outdoor unit, front', 'render', 'fit', '#b9c1c9'],
-  ['aetherlux-outdoor-front-left.png', 'AetherLux outdoor unit, front left', 'render', 'fit', '#b9c1c9'],
-  ['aetherlux-winter-exterior.png', 'AetherLux on a modern home, winter', 'home'],
-  ['aetherlux-outdoor-service-side.png', 'AetherLux outdoor unit, service side', 'render', 'fit', '#b9c1c9'],
-  ['aetherlux-outdoor-rear-right.png', 'AetherLux outdoor unit, rear right', 'render', 'fit', '#b9c1c9'],
-  ['aetherlux-outdoor-rear-left.png', 'AetherLux outdoor unit, rear left', 'render', 'fit', '#b9c1c9'],
-  ['aetherlux-winter-installation.png', 'AetherLux wall installation with line-set cover and disconnect', 'home'],
-  ['aetherlux-winter-approach.png', 'AetherLux installation, approach view', 'home'],
-  ['aetherlux-winter-rear.png', 'Modern home, rear elevation', 'home'],
-  ['aetherlux-night-snow-M1.png', 'AetherLux in falling snow, night', 'home'],
-  ['aetherlux-night-snow-M11.png', 'AetherLux on a snowy evening', 'home'],
+  ['aetherlux3-front-right.png', 'AetherLux 3.0 outdoor unit, front three-quarter right', 'render', 'fit'],
+  ['aetherlux3-front.png', 'AetherLux 3.0 outdoor unit, front', 'render', 'fit'],
+  ['aetherlux3-front-left.png', 'AetherLux 3.0 outdoor unit, front three-quarter left', 'render', 'fit'],
+  ['aetherlux3-home-winter-evening.png', 'AetherLux 3.0 on a snowy evening', 'home'],
+  ['aetherlux3-home-modern-summer.png', 'AetherLux 3.0 beside a modern home, summer', 'home'],
+  ['aetherlux3-rear-right.png', 'AetherLux 3.0 outdoor unit, rear three-quarter right', 'render', 'fit'],
+  ['aetherlux3-rear.png', 'AetherLux 3.0 outdoor unit, rear', 'render', 'fit'],
+  ['aetherlux3-rear-left.png', 'AetherLux 3.0 outdoor unit, rear three-quarter left', 'render', 'fit'],
+  ['aetherlux3-side-right.png', 'AetherLux 3.0 outdoor unit, right side', 'render', 'fit'],
+  ['aetherlux3-side-left.png', 'AetherLux 3.0 outdoor unit, left side', 'render', 'fit'],
+  ['aetherlux3-top.png', 'AetherLux 3.0 outdoor unit, top', 'render', 'fit'],
+  ['aetherlux3-home-winter-street.png', 'AetherLux 3.0 in a winter neighbourhood', 'home'],
+  ['aetherlux3-home-patio-garden.png', 'AetherLux 3.0 by a patio garden', 'home'],
+  ['aetherlux3-home-garden-terrace.png', 'AetherLux 3.0 on a garden terrace', 'home'],
+  ['aetherlux3-home-mountain-winter.png', 'AetherLux 3.0 in a mountain town, winter', 'home'],
+  ['aetherlux3-comparison-frost-vs-zerofrost.png', 'Conventional heat pump iced over (left) and AetherLux with ZeroFrost (right)', 'home'],
+  ['aetherlux3-detail-handle-coil.png', 'AetherLux 3.0 detail: coil and lifting handle', 'render', 'fit'],
+  ['aetherlux3-detail-valves.png', 'AetherLux 3.0 detail: service valves', 'render', 'fit'],
+  ['aetherlux3-detail-front-label.png', 'AetherLux 3.0 detail: front badge', 'render', 'fit'],
+  ['aetherlux3-detail-side-label.png', 'AetherLux 3.0 detail: side label', 'render', 'fit'],
+  ['aetherlux3-detail-feet.png', 'AetherLux 3.0 detail: mounting feet', 'render', 'fit'],
+  ['aetherlux3-detail-top-finish.png', 'AetherLux 3.0 detail: top panel finish', 'render', 'fit'],
   /* Production and sample photographs (TVE Library › Image Assets). Exterior views only. */
   ['aetherlux-photo-production-line.jpg', 'AetherLux units on the production line', 'photo'],
   ['aetherlux-photo-units-factory.jpg', 'AetherLux units at the factory', 'photo'],

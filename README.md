@@ -34,7 +34,7 @@ then visit http://localhost:8000/.
 | `assets/images/originals/` | Full-resolution photography (1,920 to 5,472 px). |
 | `assets/images/web/` | Same images at 1,600 px JPEG, used by the lightbox. |
 | `assets/images/thumbs/` | 720 px thumbnails used by the cards and gallery grid. |
-| `assets/terravis/` | AetherLux renders (originals, 1,600 px web, 720 px thumbs). Outdoor-unit views are the November 2026 render package from the TVE Library (`Image Assets/AetherLux_Outdoor_Colour_Package`); interior and exploded views are conceptual. Home scenes are from `AetherLux_True3D_Winter.zip` in the same folder (modern winter environment; the earlier traditional-house renders were retired on 2026-11-25). |
+| `assets/terravis/` | AetherLux renders (originals, 1,600 px web, 720 px thumbs). `aetherlux3-*` is the AetherLux 3.0 render package of December 2026 from Box (Marketing › 3. Media Repository › 4. 3D Renders › Product Specific › Terravis › 2. AetherLux 3.0 › 2. Renders): nine studio views, six detail views and seven home scenes, renamed from the Box filenames. The November 2026 outdoor views (`aetherlux-outdoor-*`) and winter home scenes (`aetherlux-winter-*`, `aetherlux-night-*`) were retired from the gallery on 2026-12-05 but the files stay for the brand guide. Indoor-unit views are conceptual. |
 | `assets/video/` | Video posters and locally hosted videos. The AetherLux commercial and selected large videos are hosted on Shopify; the 4K commercial master is in Box › Marketing › 3. Media Repository › 2. Videos › Video-Other › Non-Product Specific › 2025 › TVE. |
 | `tools/transcode.swift` | AVFoundation re-encoder for making web copies of large videos: `swift tools/transcode.swift in.mp4 out.mp4 1280 2600`. |
 | `assets/leadership/` | CEO headshot. |
