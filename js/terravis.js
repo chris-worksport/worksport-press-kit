@@ -74,6 +74,7 @@ const TVE_IMAGES = [
 
 /* Video: finished pieces only. Raw demo footage (Oct 2026 "Unstoppable", "Death Valley", IDU mass production) stays in the TVE Library. */
 const TVE_VIDEOS = [
+  { src: 'mp4', file: 'video/box-tve-humidity-test.mp4', poster: 'video/box-tve-humidity-test.jpg', title: 'AetherLux™ inside the test chamber: high-humidity performance test', note: '4:50 · Dec 2026 · Box · 1280 px web copy; 4K master on request' },
   { src: 'mp4', file: 'video/AetherLux-Commercial-720p.mp4', poster: 'terravis/web/aetherlux-winter-exterior.jpg', title: 'AetherLux™ commercial', note: '3 min · 720p web copy; 4K master on request' },
   { src: 'mp4', file: 'video/aetherlux-pro-in-action.mp4', poster: 'terravis/web/aetherlux-outdoor-front-right.jpg', title: 'AetherLux Pro in action', note: 'Short clip from aetherlux.terravisenergy.com' },
   { src: 'mp4', file: 'video/box-tve-the-proof.mp4', poster: 'video/box-tve-the-proof.jpg', title: 'The Proof', note: '1:20 · 2025 · Box' },
