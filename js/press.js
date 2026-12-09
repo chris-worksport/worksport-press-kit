@@ -657,15 +657,16 @@ function renderNews(list, initial) {
 
 function renderVideos(list, initial) {
   const el = document.getElementById('video-grid'); if (!el) return;
+  const vidId = v => 'v-' + (v.file ? v.file.split('/').pop().replace(/\.[^.]+$/, '') : v.src + '-' + v.id);
   const card = (v, i) => `
-    <figure class="vid ${i >= initial ? 'collapsed' : ''}" data-src="${v.src}" data-id="${v.id || ''}" data-file="${v.file ? u(v.file) : ''}" data-title="${esc(v.title)}">
+    <figure class="vid ${i >= initial ? 'collapsed' : ''}" id="${vidId(v)}" data-src="${v.src}" data-id="${v.id || ''}" data-file="${v.file ? u(v.file) : ''}" data-title="${esc(v.title)}">
       <button class="poster" type="button" aria-label="Play: ${esc(v.title)}">
         <img src="${u(v.poster || ('video/' + (v.src === 'yt' ? 'yt-' : 'vimeo-') + v.id + '.jpg'))}" alt="" loading="lazy">
         <span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button>
       <figcaption>
         <div class="vt">${esc(v.title)}</div>
-        <div class="vn">${esc(v.note)}${v.mp4 ? ` · <a href="${v.mp4}" download>Download MP4</a>` : ''}${v.file ? ` · <a href="${u(v.file)}" download>Download ${v.file.endsWith('.webm') ? 'WebM' : 'MP4'} ${sizeOf(v.file)}</a>` : ''}${v.src === 'mp4' ? '' : ` · <a href="${v.src === 'yt' ? 'https://www.youtube.com/watch?v=' + v.id : 'https://vimeo.com/' + v.id}" target="_blank" rel="noopener">Open ↗</a>`}</div>
+        <div class="vn">${esc(v.note)}${v.mp4 ? ` · <a href="${v.mp4}" download>Download MP4</a>` : ''}${v.file ? ` · <a href="${u(v.file)}" download>Download ${v.file.endsWith('.webm') ? 'WebM' : 'MP4'} ${sizeOf(v.file)}</a>` : ''}${v.src === 'mp4' ? '' : ` · <a href="${v.src === 'yt' ? 'https://www.youtube.com/watch?v=' + v.id : 'https://vimeo.com/' + v.id}" target="_blank" rel="noopener">Open ↗</a>`} · <a href="#${vidId(v)}" class="vlink" title="Direct link to this video (click to copy)">Link</a></div>
       </figcaption>
     </figure>`;
   const groups = (typeof VIDEO_GROUPS !== 'undefined' && list.some(v => v.group)) ? VIDEO_GROUPS : [[null, null, null]];
@@ -674,13 +675,33 @@ function renderVideos(list, initial) {
     const lim = (g === 'clip' || MOBILE || !g) ? initial : 99;
     return `<div class="vid-group">${label ? `<div class="vid-head"><div><div class="kicker">${label}</div><div class="vs">${sub}</div></div><span class="vc">${items.length} video${items.length === 1 ? '' : 's'}</span></div>` : ''}<div class="vid-grid">${items.map((v, i) => card(v, i < lim ? 0 : 99)).join('')}</div></div>`;
   }).join('');
-  el.addEventListener('click', e => {
-    const b = e.target.closest('.poster'); if (!b) return;
-    const f = b.closest('.vid'); const { src, id, file, title } = f.dataset;
+  const play = f => {
+    const b = f.querySelector('.poster'); if (!b) return;
+    const { src, id, file, title } = f.dataset;
     if (src === 'mp4') { b.outerHTML = `<div class="frame"><video src="${file}" controls autoplay playsinline aria-label="${title}"></video></div>`; return; }
     const url = src === 'yt' ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0` : `https://player.vimeo.com/video/${id}?autoplay=1`;
     b.outerHTML = `<div class="frame"><iframe src="${url}" title="${title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`;
+  };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.poster'); if (b) { play(b.closest('.vid')); return; }
+    const a = e.target.closest('.vlink'); if (!a) return;
+    e.preventDefault();
+    const url = location.origin + location.pathname + a.getAttribute('href');
+    history.replaceState(null, '', a.getAttribute('href'));
+    const done = () => { a.textContent = 'Link copied'; setTimeout(() => { a.textContent = 'Link'; }, 1800); };
+    const fallback = () => { const t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (_) {} t.remove(); if (ok) done(); else a.textContent = url; };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, fallback); else fallback();
   });
+  /* Direct link: /index.html#v-<file> or #v-yt-<id> opens that card, scrolls to it and starts it */
+  const openFromHash = () => {
+    const h = location.hash.slice(1); if (!h.startsWith('v-')) return;
+    const f = document.getElementById(h); if (!f || !f.classList.contains('vid')) return;
+    f.classList.remove('collapsed');
+    const go = () => f.scrollIntoView({ block: 'center', behavior: 'instant' });
+    go(); setTimeout(go, 400); setTimeout(go, 1200); window.addEventListener('load', () => setTimeout(go, 150), { once: true });
+    if (f.querySelector('.poster')) play(f);
+  };
+  openFromHash(); window.addEventListener('hashchange', openFromHash);
   const moreRow = document.getElementById('video-more'); const moreBtn = document.getElementById('video-more-btn');
   if (moreRow) { if (!el.querySelector('.vid.collapsed')) moreRow.classList.add('hidden'); moreBtn.addEventListener('click', () => { el.querySelectorAll('.vid.collapsed').forEach(x => x.classList.remove('collapsed')); moreBtn.setAttribute('aria-expanded', 'true'); moreRow.classList.add('hidden'); }); }
 }

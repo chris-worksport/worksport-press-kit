@@ -406,6 +406,7 @@ button{font:inherit}
 .vid .vt{font-weight:600;font-size:14px;line-height:1.35}
 .vid .vn{font-size:12px;color:var(--ink-3);margin-top:4px}
 .vid .vn a{color:var(--accent);text-decoration:none}
+.vid .vlink{cursor:pointer}
 @media(max-width:640px){.vid-grid{grid-template-columns:1fr 1fr;gap:10px}.vid .vn{display:none}.vid .vt{font-size:12px}.vid figcaption{padding:8px 10px}.vid .play{width:40px;height:40px}.vid .play svg{width:18px;height:18px}}
 .set-actions .btn{gap:0}
 .set-actions .btn svg{margin-right:8px}
