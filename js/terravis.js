@@ -97,7 +97,7 @@ const TVE_NEWS = [
   ['January 22, 2025', 'Worksport Subsidiary Terravis Energy Announces Two Major Heat Pump Breakthroughs, Begins 20-Day Countdown', 'https://investors.worksport.com/post/worksport-subsidiary-terravis-energy-announces-two-major-heat-pump-breakthroughs-begins-20-day-countdown'],
 ];
 
-document.addEventListener('DOMContentLoaded', async () => {
+if (!window.KIT.player) document.addEventListener('DOMContentLoaded', async () => {
   await loadManifest();
   renderBundles(TVE_BUNDLES); renderLogos(TVE_LOGOS, null); renderGallery(TVE_IMAGES, MOBILE ? 4 : 99); renderVideos(TVE_VIDEOS, 99); renderNews(TVE_NEWS, 99);
   wireCommon();

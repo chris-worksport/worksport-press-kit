@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video · Worksport Press Kit</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#070708">
+<link rel="icon" type="image/svg+xml" href="assets/logos/worksport/WKSP-Emblem-Blue-SVG.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Exo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/press.css">
+<script>window.KIT = { dir: 'images', name: 'Worksport', player: true };</script>
+</head>
+<body class="player-page">
+<main class="wrap player" id="player">
+  <div class="player-top">
+    <a class="logo" id="p-logo" href="index.html" aria-label="Worksport press kit"><img id="p-logo-img" src="assets/logos/worksport/WKSP-FullLogo-White-SVG.svg" alt="Worksport" height="30"></a>
+    <a class="back" id="p-back" href="index.html#video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span>All videos</span></a>
+  </div>
+  <div class="player-frame" id="p-frame"></div>
+  <div class="kicker" id="p-kicker">Video</div>
+  <h1 id="p-title">Loading…</h1>
+  <p class="player-note" id="p-note"></p>
+  <div class="actions" id="p-actions"></div>
+  <p class="player-credit" id="p-credit"></p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/press.js"></script>
+<script src="js/terravis.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadManifest();
+  const vidId = v => 'v-' + (v.file ? v.file.split('/').pop().replace(/\.[^.]+$/, '') : v.src + '-' + v.id);
+  const want = new URLSearchParams(location.search).get('v') || '';
+  const tve = TVE_VIDEOS.find(v => vidId(v) === want);
+  const v = tve || VIDEOS.find(x => vidId(x) === want);
+  const frame = document.getElementById('p-frame'), title = document.getElementById('p-title'), note = document.getElementById('p-note'), acts = document.getElementById('p-actions');
+  if (!v) { title.textContent = 'Video not found'; note.innerHTML = 'That link doesn’t match a video in the kit. <a href="index.html#video">See all videos</a>.'; return; }
+  const kitPage = tve ? 'terravis.html' : 'index.html';
+  document.title = v.title + (tve ? ' · Terravis Energy Media Room' : ' · Worksport Press Kit');
+  if (tve) { document.getElementById('p-logo-img').src = 'assets/logos/terravis/TVE-logo-mono-white.svg'; document.getElementById('p-logo-img').alt = 'Terravis Energy'; document.getElementById('p-logo').href = 'terravis.html'; document.getElementById('p-kicker').textContent = 'Terravis Energy · Video'; }
+  else document.getElementById('p-kicker').textContent = 'Worksport · Video';
+  document.getElementById('p-back').href = kitPage + '#' + want;
+  if (v.src === 'mp4') frame.innerHTML = `<video src="${u(v.file)}" poster="${u(v.poster)}" controls autoplay playsinline aria-label="${esc(v.title)}"></video>`;
+  else frame.innerHTML = `<iframe src="${v.src === 'yt' ? 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0' : 'https://player.vimeo.com/video/' + v.id + '?autoplay=1'}" title="${esc(v.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  title.textContent = v.title; note.textContent = v.note;
+  const btns = [];
+  if (v.file) btns.push(`<a class="btn btn-primary" href="${u(v.file)}" download>Download ${v.file.endsWith('.webm') ? 'WebM' : 'MP4'} <span style="opacity:.85;font-weight:500">${sizeOf(v.file)}</span></a>`);
+  if (v.mp4) btns.push(`<a class="btn btn-primary" href="${v.mp4}" download>Download MP4</a>`);
+  if (v.src !== 'mp4') btns.push(`<a class="btn btn-ghost" href="${v.src === 'yt' ? 'https://www.youtube.com/watch?v=' + v.id : 'https://vimeo.com/' + v.id}" target="_blank" rel="noopener">Open on ${v.src === 'yt' ? 'YouTube' : 'Vimeo'} ↗</a>`);
+  btns.push(`<button class="btn btn-ghost" type="button" id="p-copy">Copy link</button>`);
+  acts.innerHTML = btns.join('');
+  document.getElementById('p-credit').textContent = tve ? 'Credit: Terravis Energy, a subsidiary of Worksport Ltd. Cleared for editorial use.' : 'Credit: Worksport Ltd. Cleared for editorial use.';
+  document.getElementById('p-copy').addEventListener('click', e => {
+    const url = location.origin + location.pathname + '?v=' + want; const b = e.currentTarget;
+    const done = () => { b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1800); };
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(done, () => { prompt('Copy this link', url); });
+  });
+});
+</script>
+</body>
+</html>
