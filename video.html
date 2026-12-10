@@ -5,13 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video · Worksport Press Kit</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#070708">
-<link rel="icon" type="image/svg+xml" href="assets/logos/worksport/WKSP-Emblem-Blue-SVG.svg">
+<meta name="theme-color" content="#0F1216" id="p-theme">
+<link rel="icon" type="image/svg+xml" href="assets/logos/worksport/WKSP-Emblem-Blue-SVG.svg" id="p-icon">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Exo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/press.css">
-<script>window.KIT = { dir: 'images', name: 'Worksport', player: true };</script>
+<script>
+window.KIT = { dir: 'images', name: 'Worksport', player: true };
+/* Brand the page before it paints: Terravis look (css/terravis.css, AetherLux favicon) for Terravis videos, Worksport otherwise.
+   Decided here from the video id (Terravis files are box-tve-*, tve-*, aetherlux*); confirmed against the data once it loads. */
+window.applyBrand = function (tve) {
+  if (window.BRAND === (tve ? 'tve' : 'wksp')) return; window.BRAND = tve ? 'tve' : 'wksp';
+  let css = document.getElementById('p-tve-css');
+  if (tve && !css) { css = document.createElement('link'); css.id = 'p-tve-css'; css.rel = 'stylesheet'; css.href = 'css/terravis.css'; document.head.appendChild(css); }
+  if (!tve && css) css.remove();
+  const icon = document.getElementById('p-icon');
+  icon.type = tve ? 'image/png' : 'image/svg+xml';
+  icon.href = tve ? 'assets/logos/terravis/20261119-AetherLux-AppLogo-PNG.png' : 'assets/logos/worksport/WKSP-Emblem-Blue-SVG.svg';
+  document.getElementById('p-theme').content = tve ? '#070708' : '#0F1216';
+  document.title = tve ? 'Video · Terravis Energy Media Room' : 'Video · Worksport Press Kit';
+};
+applyBrand(/^v-(box-tve-|tve-|aetherlux)/i.test(new URLSearchParams(location.search).get('v') || ''));
+</script>
 </head>
 <body class="player-page">
 <main class="wrap player" id="player">
@@ -39,8 +55,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   const frame = document.getElementById('p-frame'), title = document.getElementById('p-title'), note = document.getElementById('p-note'), acts = document.getElementById('p-actions');
   if (!v) { title.textContent = 'Video not found'; note.innerHTML = 'That link doesn’t match a video in the kit. <a href="index.html#video">See all videos</a>.'; return; }
   const kitPage = tve ? 'terravis.html' : 'index.html';
+  applyBrand(!!tve);
   document.title = v.title + (tve ? ' · Terravis Energy Media Room' : ' · Worksport Press Kit');
-  if (tve) { document.getElementById('p-logo-img').src = 'assets/logos/terravis/TVE-logo-mono-white.svg'; document.getElementById('p-logo-img').alt = 'Terravis Energy'; document.getElementById('p-logo').href = 'terravis.html'; document.getElementById('p-kicker').textContent = 'Terravis Energy · Video'; }
+  if (tve) { document.getElementById('p-logo-img').src = 'assets/logos/terravis/TVE-logo-mono-white.svg'; document.getElementById('p-logo-img').alt = 'Terravis Energy'; document.getElementById('p-logo').href = 'terravis.html'; document.getElementById('p-logo').setAttribute('aria-label', 'Terravis Energy media room'); document.getElementById('p-kicker').textContent = 'Terravis Energy · Video'; }
   else document.getElementById('p-kicker').textContent = 'Worksport · Video';
   document.getElementById('p-back').href = kitPage + '#' + want;
   if (v.src === 'mp4') frame.innerHTML = `<video src="${u(v.file)}" poster="${u(v.poster)}" controls autoplay playsinline aria-label="${esc(v.title)}"></video>`;
