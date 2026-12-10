@@ -453,7 +453,11 @@ const SHOPIFY_VIDEOS = {
   'video/box-al4-drip-to-dry.mp4': 'https://cdn.shopify.com/videos/c/o/v/c2c93d47218449868cd7b1328d4102bf.mp4',
   'video/box-sc4-features.mp4': 'https://cdn.shopify.com/videos/c/o/v/66ce6e1b8a27449fb8d3acddf1d434c0.mp4',
 };
-const u = p => RELEASE_BUNDLES[p] || SHOPIFY_VIDEOS[p] || ASSET_BASE + p;
+/* Videos are served from Cloudflare R2 (bucket worksport-press-kit, public URL below) so GitHub Pages bandwidth isn't spent on them.
+   Upload with tools/r2-upload.sh after adding a file to assets/video/. Anything not in the bucket still falls back to the repo copy. */
+const R2_BASE = 'https://pub-4ce5759b6ed2427ba7e0e25bda7b38df.r2.dev/';
+const R2_HOSTED = p => /^video\/[^/]+\.(mp4|webm)$/.test(p);
+const u = p => RELEASE_BUNDLES[p] || SHOPIFY_VIDEOS[p] || (R2_HOSTED(p) ? R2_BASE + p : ASSET_BASE + p);
 const webName = f => f.replace(/\.(png|jpeg)$/i, '.jpg');
 
 /* Image folders: the main kit uses images/, the Terravis page sets window.KIT = { dir: 'terravis' } */
@@ -768,8 +772,10 @@ function wireCommon() {
   document.addEventListener('click', e => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest('a[download]'); if (!a) return;
+    /* Cross-origin files (R2, Shopify CDN) ignore the download attribute, so fetch them and save with the right file name */
     const video = Object.entries(SHOPIFY_VIDEOS).find(([, url]) => url === a.href);
-    if (video) { e.preventDefault(); downloadShopifyVideo(...video); }
+    if (video) { e.preventDefault(); downloadShopifyVideo(...video); return; }
+    if (a.href.startsWith(R2_BASE)) { e.preventDefault(); downloadShopifyVideo(a.href.slice(R2_BASE.length), a.href); }
   });
   document.getElementById('lb-x').addEventListener('click', closeLB);
   document.getElementById('lb-prev').addEventListener('click', () => stepLB(-1));

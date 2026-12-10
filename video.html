@@ -53,6 +53,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   btns.push(`<button class="btn btn-ghost" type="button" id="p-copy">Copy link</button>`);
   acts.innerHTML = btns.join('');
   document.getElementById('p-credit').textContent = tve ? 'Credit: Terravis Energy, a subsidiary of Worksport Ltd. Cleared for editorial use.' : 'Credit: Worksport Ltd. Cleared for editorial use.';
+  acts.addEventListener('click', e => {
+    const a = e.target.closest('a[download]'); if (!a || !a.href.startsWith(R2_BASE)) return;
+    e.preventDefault(); downloadShopifyVideo(a.href.slice(R2_BASE.length), a.href);
+  });
   document.getElementById('p-copy').addEventListener('click', e => {
     const url = location.origin + location.pathname + '?v=' + want; const b = e.currentTarget;
     const done = () => { b.textContent = 'Link copied'; setTimeout(() => { b.textContent = 'Copy link'; }, 1800); };
